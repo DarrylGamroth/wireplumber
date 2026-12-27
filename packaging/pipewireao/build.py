@@ -47,16 +47,16 @@ def environment(sdk, build=None):
     env["PKG_CONFIG_PATH"] = os.pathsep.join(map(str, pcdirs))
     def variable(package, name):
         return run(["pkg-config", f"--variable={name}", package], env)
-    libdir = variable("libpipewire-ao-0.3", "libdir")
+    libdir = variable("libpipewire-ao-5.0", "libdir")
     if not Path(os.path.abspath(libdir)).is_relative_to(sdk) or not Path(libdir).is_dir():
         raise RuntimeError("PipeWireAO libdir must identify a directory in the SDK")
     paths = [libdir]
     if build:
         paths.insert(0, str(build / "lib/wp"))
     env["LD_LIBRARY_PATH"] = os.pathsep.join(paths)
-    env["PIPEWIREAO_MODULE_DIR"] = variable("libpipewire-ao-0.3", "moduledir")
-    env["PIPEWIREAO_SPA_PLUGIN_DIR"] = variable("libspa-ao-0.2", "plugindir")
-    env["PIPEWIREAO_CONFIG_DIR"] = (variable("libpipewire-ao-0.3", "confdatadir")
+    env["PIPEWIREAO_MODULE_DIR"] = variable("libpipewire-ao-5.0", "moduledir")
+    env["PIPEWIREAO_SPA_PLUGIN_DIR"] = variable("libspa-ao-5.0", "plugindir")
+    env["PIPEWIREAO_CONFIG_DIR"] = (variable("libpipewire-ao-5.0", "confdatadir")
                                     or str(sdk / "share/pipewire-ao"))
     for name in ("PIPEWIREAO_MODULE_DIR", "PIPEWIREAO_SPA_PLUGIN_DIR",
                  "PIPEWIREAO_CONFIG_DIR"):

@@ -8,7 +8,20 @@ diff --git a/meson.build b/meson.build
  giounix_dep = dependency('gio-unix-2.0', version : glib_req_version)
 -spa_dep = dependency('libspa-0.2', version: '>= 0.2')
 -pipewire_dep = dependency('libpipewire-0.3', version: '>= 1.0.2')
-+spa_dep = dependency('libspa-ao-0.2', version: '>= 0.2')
-+pipewire_dep = dependency('libpipewire-ao-0.3', version: '>= 1.0.2')
++spa_dep = dependency('libspa-ao-5.0', version: '>= 5.0')
++pipewire_dep = dependency('libpipewire-ao-5.0', version: '>= 5.0')
  mathlib = cc.find_library('m')
  threads_dep = dependency('threads')
+diff --git a/tests/wp/factory.c b/tests/wp/factory.c
+index 8b213b4..f3d253b 100644
+--- a/tests/wp/factory.c
++++ b/tests/wp/factory.c
+@@ -8,2 +8,3 @@
+ #include "../common/base-test-fixture.h"
++#include <pipewire/extensions/client-node.h>
+
+@@ -39,3 +40,3 @@ test_factory_enumeration_object_added (WpObjectManager *om,
+   /* among all the pw factory objects look for client-node-factory object */
+-  if (!g_strcmp0(name, "client-node"))
++  if (!g_strcmp0(name, PW_CLIENT_NODE_FACTORY))
+     g_main_loop_quit(fixture->base.loop);
