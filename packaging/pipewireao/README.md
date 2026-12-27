@@ -10,9 +10,10 @@ patch development under the repository name `wireplumber` at
 describe historical experiments;
 they do not define the current runtime or its configuration.
 
-The default source overlay changes only the two Meson pkg-config dependency
-names, from `libspa-0.2` and `libpipewire-0.3` to their PipeWireAO equivalents.
-It does not change WirePlumber policy, APIs, or test files.
+The default source overlay selects the PipeWireAO SDK 5 pkg-config dependencies
+`libspa-ao-5.0` and `libpipewire-ao-5.0` in Meson.
+The factory enumeration test looks up `PW_CLIENT_NODE_FACTORY` from the
+SDK. The overlay leaves WirePlumber policy and APIs unchanged.
 
 ## Build, test, and install
 
@@ -20,6 +21,8 @@ Requirements: Git with the pinned commit available locally, Python 3.9 or later,
 Meson, Ninja, a C compiler, pkg-config, tar, and upstream build dependencies
 (including GLib and D-Bus for the tests). Supply a PipeWireAO SDK containing its
 libraries, pkg-config files, SPA plugins, modules, and stock configuration.
+For the full test suite, build the SDK with `-Daudiotestsrc=enabled`. The
+linking and session-item tests create synthetic audio sources.
 System pkg-config dependencies remain available; PipeWireAO must come from the
 specified SDK. Use Linux with an ELF dynamic loader for this recipe.
 
